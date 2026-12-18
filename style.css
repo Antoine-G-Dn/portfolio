@@ -1,0 +1,277 @@
+:root {
+--bg: #ffffff;
+--surface: #f4f6f9;
+--text: #111827;
+--muted: #4b5563;
+--accent: #2563eb;
+--accent-hover: #1d4ed8;
+--border: #e5e7eb;
+}
+
+body.dark {
+--bg: #0f172a;
+--surface: #1e293b;
+--text: #f1f5f9;
+--muted: #94a3b8;
+--accent: #3b82f6;
+--accent-hover: #60a5fa;
+--border: #334155;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background: linear-gradient(135deg, #4389EA, #FF2862);
+background-attachment: fixed;
+}
+
+/* Navbar */
+.navbar {
+max-width: 1000px;
+margin: 0 auto;
+padding: 1.25rem 1.5rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: sticky;
+top: 0;
+border-radius: 18px;
+background-color: var(--bg);
+border-bottom: 1px solid var(--border);
+z-index: 10;
+}
+
+.logo {
+font-size: 1.3rem;
+font-weight: 800;
+color: var(--text);
+text-decoration: none;
+}
+
+.logo span {
+color: var(--accent);
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+gap: 1.5rem;
+}
+
+.nav-links a {
+color: var(--muted);
+text-decoration: none;
+font-weight: 500;
+transition: color 0.2s;
+}
+
+.nav-links a:hover {
+color: var(--accent);
+}
+
+.theme-btn,
+.menu-btn {
+background: var(--surface);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 0.4rem 0.65rem;
+border-radius: 8px;
+cursor: pointer;
+font-size: 1rem;
+}
+
+.menu-btn {
+display: none;
+}
+
+/* Sections */
+main {
+max-width: 1000px;
+margin: 0 auto;
+padding: 0 1.5rem;
+}
+
+.hero {
+padding: 5rem 0 4rem;
+}
+
+.badge {
+display: inline-block;
+background: var(--surface);
+color: var(--accent);
+border: 1px solid var(--border);
+padding: 0.3rem 0.85rem;
+border-radius: 999px;
+font-size: 0.875rem;
+font-weight: 600;
+margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+font-size: clamp(2.2rem, 5vw, 3.5rem);
+line-height: 1.15;
+margin-bottom: 1rem;
+}
+
+.video-container {
+position: relative;
+padding-bottom: 56.25%; /* Format 16:9 */
+height: 0;
+overflow: hidden;
+border-radius: 12px;
+}
+
+.video-container iframe {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+}
+
+.video-locale {
+width: 100%;
+border-radius: 12px;
+}
+
+.card-img {
+  display: block;
+  width: 100%;        /* Prend la largeur de sa carte */
+  max-width: 420px;   /* Limite la taille max si la carte est grande */
+  height: 200px;      /* Hauteur fixe pour garder des cartes régulières */
+  object-fit: cover;  /* Recadre proprement sans déformer l'image */
+  border-radius: 14px; /* Arrondit les angles (augmentez pour plus rond, ex. 24px) */
+  margin: 0 auto;     /* Centre l'image si max-width est plus petit que la carte */
+}
+/* Image de présentation (ou bannière) dans la section hero */
+.hero img,
+.hero .photo-profil {
+  display: block;
+  width: 100%;
+  max-width: 520px;   /* Réduit la largeur max sur grand écran */
+  max-height: 220px;  /* Limite la hauteur pour ne pas pousser le texte trop bas */
+  object-fit: cover;  /* Garde l'image nette sans la déformer */
+  border-radius: 16px;
+  margin: 0 auto 1.25rem; /* Centre horizontalement + espace en dessous */
+}
+
+/* Resserrer un peu l'espacement de la section d'accueil pour que tout tienne mieux */
+.hero {
+  padding: 2rem 0 2.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
+}
+/* Grille qui remplit bien la largeur de la page */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Grille un peu plus serrée pour les affiches portrait (3 à 4 par ligne) */
+.portrait-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* Style carte type "article" propre */
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  overflow: hidden; /* Empêche l'image ou le texte de dépasser des bords */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Images de vidéos (format paysage 16/9) */
+.card-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Images d'affiches (format portrait 3/4, non coupées) */
+.card-img-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover; /* Mettez "contain" si vous voulez voir 100% de l'affiche sans aucun rognage */
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Zone de texte bien cadrée sous l'image */
+.card-body {
+  padding: 1rem 1.2rem;
+  text-align: left;
+}
+
+.card-body h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+  color: #111827;
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 0;
+  color: #374151;
+}
+p {
+  margin-bottom: 1rem; /* Espace sous chaque paragraphe */
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.9rem; /* Espace entre deux boutons ou liens côte à côte */
+}
+
+/* Force la page à prendre au moins toute la hauteur de l'écran */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Pousse le footer tout en bas */
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+header {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.acc
